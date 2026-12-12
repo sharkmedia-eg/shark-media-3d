@@ -77,6 +77,36 @@ h2{margin:0;font-size:clamp(30px,8vw,66px);line-height:1.08;font-weight:900;lett
 .meta li{display:flex;align-items:center;gap:8px}
 .meta li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.9}
 
+
+/* ---- works ---- */
+.stop--works{justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + clamp(70px,10vh,96px))}
+.stop--works h2{font-size:clamp(26px,7.4vw,54px);max-width:18em}
+.stop--works .lede{max-width:34em}
+.shelf{pointer-events:auto;width:100%;margin-top:clamp(10px,2.2vh,20px)}
+.shelf-head{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:11.5px;letter-spacing:.12em;color:var(--sky);text-transform:uppercase}
+.shelf-head::after{content:"";flex:1;height:1px;background:linear-gradient(to left,rgba(147,205,214,.25),transparent)}
+.shelf-row{direction:rtl;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:none}
+.shelf-row::-webkit-scrollbar{display:none}
+.work{position:relative;flex:0 0 auto;padding:0;border:1px solid rgba(147,205,214,.22);border-radius:13px;overflow:hidden;background:#0c2331;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;transition:border-color .2s ease,transform .2s ease}
+.work:hover{border-color:rgba(147,205,214,.5);transform:translateY(-2px)}
+.work:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.work img{display:block;width:100%;height:100%;object-fit:cover;opacity:.94}
+.work--reel{width:clamp(104px,30vw,138px);aspect-ratio:9/16}
+.work--wide{width:clamp(210px,58vw,300px);aspect-ratio:16/9}
+.work-t{position:absolute;inset:auto 0 0 0;padding:22px 8px 10px;font:700 10.5px/1.3 var(--font);color:#fff;text-align:right;background:linear-gradient(to top,rgba(4,12,18,.95) 40%,rgba(4,12,18,0));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.work-p{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(6,18,26,.42)}
+.work-p::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent #fff;transform:translateX(2px)}
+
+/* player */
+.player{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:18px;background:rgba(3,9,14,.94)}
+.player[hidden]{display:none}
+.player-in{position:relative;width:min(94vw,940px)}
+.player-fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.65)}
+.player-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player.vert .player-in{width:min(84vw,400px)}
+.player.vert .player-fr{aspect-ratio:9/16}
+.player-x{position:absolute;top:-46px;left:0;width:38px;height:38px;border-radius:50%;border:1px solid rgba(195,212,222,.5);background:rgba(11,26,36,.7);color:var(--ice);font-size:20px;line-height:1;cursor:pointer}
+
 /* journey rail */
 .rail{position:fixed;z-index:5;left:calc(env(safe-area-inset-left,0px) + 12px);top:50%;transform:translateY(-50%);
   display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -185,7 +215,30 @@ body.flat #spacer{display:none}
     <p class="lede">بنحط الشغل قدام الناس اللي فعلاً بتشتري، مش أي حد يمرّ في الفيد.</p>
   </section>
 
-  <section class="stop stop--end" data-i="6">
+  <section class="stop stop--works" data-i="5">
+    <p class="kicker">شغلنا</p>
+    <h2>شغل حقيقي من قناتنا</h2>
+    <div class="shelf">
+      <p class="shelf-head">شورتس</p>
+      <div class="shelf-row">
+      <button class="work work--reel" type="button" data-yt="Cf-89OuSCck" aria-label="زواج القاصرات"><img src="https://i.ytimg.com/vi/Cf-89OuSCck/oardefault.jpg" alt="زواج القاصرات" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">زواج القاصرات</span></button>
+      <button class="work work--reel" type="button" data-yt="dHmh1m3Bg5w" aria-label="نصاب ولا ذكي"><img src="https://i.ytimg.com/vi/dHmh1m3Bg5w/oardefault.jpg" alt="نصاب ولا ذكي" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">نصاب ولا ذكي</span></button>
+      <button class="work work--reel" type="button" data-yt="HoIR6H9Lspc" aria-label="جواز القاصرات"><img src="https://i.ytimg.com/vi/HoIR6H9Lspc/oardefault.jpg" alt="جواز القاصرات" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">جواز القاصرات</span></button>
+      <button class="work work--reel" type="button" data-yt="0QmIzKpasGY" aria-label="الشرط الجزائي"><img src="https://i.ytimg.com/vi/0QmIzKpasGY/oardefault.jpg" alt="الشرط الجزائي" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">الشرط الجزائي</span></button>
+      <button class="work work--reel" type="button" data-yt="rrCv8n2J4P0" aria-label="الابتزاز الالكتروني"><img src="https://i.ytimg.com/vi/rrCv8n2J4P0/oardefault.jpg" alt="الابتزاز الالكتروني" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">الابتزاز الالكتروني</span></button>
+      <button class="work work--reel" type="button" data-yt="CXK2DBV7lHQ" aria-label="راي المفتي في قرار القاضي"><img src="https://i.ytimg.com/vi/CXK2DBV7lHQ/oardefault.jpg" alt="راي المفتي في قرار القاضي" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">راي المفتي في قرار القاضي</span></button>
+      <button class="work work--reel" type="button" data-yt="GlSaoADKNns" aria-label="التحرش"><img src="https://i.ytimg.com/vi/GlSaoADKNns/oardefault.jpg" alt="التحرش" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">التحرش</span></button>
+      </div>
+      <p class="shelf-head">فيديوهات طويلة</p>
+      <div class="shelf-row">
+      <button class="work work--wide" type="button" data-yt="IHcxwJhtZIA" aria-label="Antro AI"><img src="https://i.ytimg.com/vi/IHcxwJhtZIA/maxresdefault.jpg" alt="Antro AI" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">Antro AI</span></button>
+      <button class="work work--wide" type="button" data-yt="e2o5FO6WNf0" aria-label="الترند يهدم الأخلاق"><img src="https://i.ytimg.com/vi/e2o5FO6WNf0/maxresdefault.jpg" alt="الترند يهدم الأخلاق" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">الترند يهدم الأخلاق</span></button>
+      <button class="work work--wide" type="button" data-yt="haL8mx1iwOQ" aria-label="DaVinci Resolve"><img src="https://i.ytimg.com/vi/haL8mx1iwOQ/maxresdefault.jpg" alt="DaVinci Resolve" loading="lazy" decoding="async"><span class="work-p" aria-hidden="true"></span><span class="work-t">DaVinci Resolve</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop stop--end" data-i="7">
     <p class="kicker">وصلنا للسطح</p>
     <h2>كل ده تحت سقف واحد.</h2>
     <p class="lede">احكيلنا على المشروع، وإحنا نحوّله لشغل من أول الفكرة لحد آخر نسخة.</p>
@@ -200,6 +253,13 @@ body.flat #spacer{display:none}
     </ul>
   </section>
 </main>
+
+<div class="player" id="player" hidden>
+  <div class="player-in">
+    <button class="player-x" type="button" id="playerClose" aria-label="اقفل الفيديو">&times;</button>
+    <div class="player-fr" id="playerFrame"></div>
+  </div>
+</div>
 
 <nav class="rail" aria-label="مراحل الرحلة"></nav>
 <div class="hint" aria-hidden="true"><span>انزل</span><i></i></div>
@@ -264,6 +324,34 @@ try {
   webgl = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
 } catch (e) { webgl = false; }
 if (!webgl || reduced) { body.classList.add('flat'); ready(); }
+
+
+/* ---------- works player ---------- */
+const player = document.getElementById('player');
+const playerFrame = document.getElementById('playerFrame');
+const playerClose = document.getElementById('playerClose');
+
+function openPlayer(id, vertical) {
+  if (!player) return;
+  player.classList.toggle('vert', !!vertical);
+  playerFrame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+    '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="فيديو" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  player.hidden = false;
+  document.body.style.overflow = 'hidden';
+  if (playerClose) playerClose.focus();
+}
+function closePlayer() {
+  if (!player || player.hidden) return;
+  player.hidden = true;
+  playerFrame.innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-yt]').forEach((el) => {
+  el.addEventListener('click', () => openPlayer(el.dataset.yt, el.classList.contains('work--reel')));
+});
+if (playerClose) playerClose.addEventListener('click', closePlayer);
+if (player) player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePlayer(); });
 
 /* ---------- state ---------- */
 let renderer, scene, camera, shark, tailGroup, snow, shafts, ring, camPath, dome, surface;
