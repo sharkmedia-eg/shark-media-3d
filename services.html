@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شارك ميديا — أسطوانة الخدمات</title>
+<meta name="description" content="ست خدمات على أسطوانة واحدة. لف الأسطوانة، اختار الخدمة، وشوف الشغل والسعر. شارك ميديا — الإسكندرية.">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="https://sharkmedia-eg.github.io/img/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080b; --ink:#f2f6f8; --muted:#9fb4bf; --line:rgba(155,215,228,.14);
+  --accent:#2C81A0; --accent2:#9BD7E4; --navy:#0B1A24;
+  --pad:clamp(20px,5vw,64px);
+  --font:"Montserrat Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --serif:"Amiri","Times New Roman",serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden;height:100vh}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 92% at 28% 52%,rgba(5,8,11,0) 34%,rgba(5,8,11,.52) 100%),
+             linear-gradient(to right,rgba(5,8,11,0) 40%,rgba(5,8,11,.55) 58%,rgba(5,8,11,.92) 100%);}
+
+/* ---------- preloader ---------- */
+#pre{position:fixed;inset:0;z-index:90;background:#05080b;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+#pre.done{opacity:0;visibility:hidden}
+#pre .in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+#pre img{height:30px;opacity:.95}
+#pre .lbl{font:500 10px/1 var(--mono);letter-spacing:.34em;color:#6f8f9d;text-transform:uppercase}
+#pre .bar{width:190px;height:2px;background:rgba(155,215,228,.14);overflow:hidden;border-radius:2px}
+#pre .bar i{display:block;height:100%;width:42%;background:var(--accent2);animation:ld 1.15s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes ld{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+
+/* ---------- top bar ---------- */
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(4,8,11,.96) 0%,rgba(4,8,11,.82) 55%,rgba(4,8,11,0) 100%)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) var(--pad);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:clamp(20px,2.2vw,26px);width:auto;display:block;opacity:.94}
+.modes{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(8,17,23,.66);backdrop-filter:blur(10px)}
+.modes button{appearance:none;border:0;background:transparent;color:#9fb4bf;font:700 11.5px var(--font);
+  padding:8px 14px;border-radius:999px;cursor:pointer;transition:.25s;white-space:nowrap}
+.modes button.on{background:var(--accent);color:#fff}
+.top-cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 12px var(--font);color:#fff;
+  background:rgba(44,129,160,.16);border:1px solid rgba(44,129,160,.5);padding:9px 16px;border-radius:999px;transition:.25s}
+.top-cta:hover{background:var(--accent)}
+.top-cta svg{width:14px;height:14px}
+
+/* ---------- hero ---------- */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% 54% at 50% 50%,rgba(4,8,11,.96) 0%,rgba(4,8,11,.78) 42%,rgba(4,8,11,.18) 76%,rgba(4,8,11,0) 100%)}
+.hero{position:relative;z-index:3;min-height:100vh;display:grid;place-items:center;text-align:center;
+  padding:calc(env(safe-area-inset-top,0px) + 90px) var(--pad) 110px}
+.hero-in{max-width:min(820px,94vw);will-change:opacity,transform}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 10.5px/1 var(--mono);letter-spacing:.3em;color:var(--accent2);text-transform:uppercase}
+.kicker::before,.kicker::after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(155,215,228,.55))}
+.kicker::after{background:linear-gradient(90deg,rgba(155,215,228,.55),transparent)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,7vw,100px);line-height:1.04;letter-spacing:-.01em;margin:.3em 0 .22em;
+  text-shadow:0 22px 70px rgba(0,0,0,.6)}
+h1 span{color:var(--accent2)}
+.hero p{margin:0 auto;max-width:34em;font-size:clamp(14px,1.5vw,18px);line-height:1.9;color:#c3d4de;font-weight:500}
+.hero .hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:9px;font:500 9.5px/1 var(--mono);letter-spacing:.3em;color:#7c97a3;text-transform:uppercase}
+.hint i{width:1px;height:34px;background:linear-gradient(to bottom,rgba(155,215,228,.7),transparent);animation:dr 2.4s ease-in-out infinite}
+@keyframes dr{0%,100%{opacity:.25;transform:translateY(-4px)}50%{opacity:1;transform:translateY(4px)}}
+
+/* ---------- sticky stage (record picker) ---------- */
+.stage{position:relative;z-index:3;height:calc(var(--n,6) * 78vh + 30vh)}
+.stage-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+
+.panel{position:absolute;top:50%;right:var(--pad);transform:translateY(-50%) translateX(18px);width:min(420px,36vw);
+  z-index:6;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.panel.on{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
+.panel .eyebrow{display:flex;align-items:center;gap:9px;font:600 10px/1 var(--mono);letter-spacing:.26em;color:#6f8f9d;text-transform:uppercase}
+.panel .eyebrow b{color:var(--accent2);font-weight:700}
+.panel .eyebrow i{width:26px;height:1px;background:rgba(155,215,228,.3);display:block}
+.panel h2{font-family:var(--serif);font-weight:700;font-size:clamp(38px,4.4vw,66px);line-height:1.02;margin:.14em 0 .1em;letter-spacing:-.01em}
+.panel .sub{margin:0 0 20px;font-size:clamp(13.5px,1.1vw,15.5px);line-height:1.9;color:var(--muted);max-width:30em;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:0 0 22px}
+.tags li{font-size:11.5px;font-weight:500;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#cfe2e9;background:rgba(11,26,36,.42)}
+.price{display:flex;align-items:baseline;gap:9px;margin:0 0 22px;flex-wrap:wrap}
+.price .from{font-size:11.5px;color:var(--muted)}
+.price b{font-size:clamp(25px,2.5vw,33px);font-weight:800;letter-spacing:-.01em;line-height:1}
+.price .cur{font-size:12.5px;color:var(--muted)}
+.price s{font-size:12.5px;color:#5d7583}
+.price .soon{font:700 12px var(--font);color:var(--accent2)}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--accent);color:#fff;font:700 12.5px var(--font);padding:14px 22px;border-radius:999px;transition:.25s;
+  box-shadow:0 10px 34px rgba(44,129,160,.32)}
+.btn:hover{filter:brightness(1.14);transform:translateY(-1px)}
+.ghost{appearance:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:#dbe9ef;font:600 12.5px var(--font);padding:13px 18px;border-radius:999px;border:1px solid var(--line);transition:.25s}
+.ghost:hover{border-color:rgba(155,215,228,.4);background:rgba(155,215,228,.06)}
+.panel .swap>*{will-change:opacity,transform}
+.panel.swapping .swap>*{opacity:0;transform:translateY(10px)}
+.panel .swap>*{transition:opacity .34s ease,transform .42s cubic-bezier(.2,.8,.2,1)}
+.panel .swap>*:nth-child(1){transition-delay:.02s}
+.panel .swap>*:nth-child(2){transition-delay:.05s}
+.panel .swap>*:nth-child(3){transition-delay:.08s}
+.panel .swap>*:nth-child(4){transition-delay:.11s}
+.panel .swap>*:nth-child(5){transition-delay:.14s}
+.panel .swap>*:nth-child(6){transition-delay:.17s}
+
+.readout{position:absolute;left:var(--pad);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:6;
+  display:flex;align-items:center;gap:16px;font:500 10px/1 var(--mono);letter-spacing:.22em;color:#7c97a3;text-transform:uppercase}
+.readout b{color:var(--accent2);font-weight:600}
+.readout .sep{width:1px;height:12px;background:rgba(155,215,228,.22)}
+.picker-hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);z-index:6;
+  font:500 9.5px/1 var(--mono);letter-spacing:.3em;color:#7c97a3;text-transform:uppercase;opacity:0;transition:opacity .5s}
+.picker-hint.on{opacity:1}
+</style>
+<style>
+
+/* who-we-are strip (sits over the record) */
+.who{position:relative;z-index:3;background:transparent;min-height:62vh;display:flex;align-items:center;
+  padding:0 var(--pad);pointer-events:none}
+.who .in{max-width:1160px;margin:0 auto;width:100%}
+.who h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,46px);line-height:1.28;margin:.3em 0 0;max-width:22em;
+  text-shadow:0 16px 50px rgba(0,0,0,.7)}
+.who p{margin:16px 0 0;font-size:clamp(13px,1.2vw,15px);color:var(--muted);line-height:1.9;max-width:34em}
+body.no3d{background:radial-gradient(90% 70% at 28% 45%,#0d2430 0%,#05080b 62%) no-repeat fixed}
+
+/* ---------- content sections ---------- */
+.sect{position:relative;z-index:4;background:var(--bg);padding:clamp(56px,8vw,104px) var(--pad)}
+.sect--tight{padding-top:0}
+.wrap{max-width:1160px;margin:0 auto}
+.sect h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.2vw,54px);line-height:1.12;margin:.22em 0 .34em;letter-spacing:-.01em}
+.sect .lead{margin:0 0 34px;font-size:clamp(14px,1.35vw,17px);line-height:1.95;color:var(--muted);max-width:40em}
+.rule{height:1px;background:linear-gradient(to left,var(--line),transparent);margin:0 0 clamp(28px,4vw,44px)}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 26px}
+.chips button{appearance:none;cursor:pointer;font:600 12px var(--font);color:#b9cbd4;background:transparent;
+  border:1px solid var(--line);padding:9px 15px;border-radius:999px;transition:.22s}
+.chips button:hover{border-color:rgba(155,215,228,.38);color:#fff}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.card{position:relative;display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;background:#071219;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.card:hover{transform:translateY(-4px);border-color:rgba(44,129,160,.55)}
+.card .thumb{position:relative;aspect-ratio:16/10;background:#0b1a24 center/cover no-repeat;overflow:hidden}
+.card .thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,11,.55),transparent 55%)}
+.card .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.35s}
+.card:hover .play{opacity:1}
+.card .play span{width:46px;height:46px;border-radius:50%;background:rgba(5,8,11,.6);border:1px solid rgba(255,255,255,.5);
+  display:grid;place-items:center;backdrop-filter:blur(4px)}
+.card .play svg{width:14px;height:14px;fill:#fff;margin-inline-start:2px}
+.card .meta{padding:13px 15px 15px}
+.card .meta .k{font:600 9.5px/1 var(--mono);letter-spacing:.22em;color:#6f8f9d;text-transform:uppercase}
+.card .meta .t{margin-top:8px;font-size:14.5px;font-weight:600;line-height:1.5;color:#eef5f8}
+.card .meta .s{margin-top:5px;font-size:12px;color:#8fa7b2;line-height:1.6}
+.card--empty{display:flex;flex-direction:column;justify-content:space-between;min-height:210px;
+  background:radial-gradient(120% 120% at 90% 0%,rgba(44,129,160,.16),transparent 60%),#071219;padding:20px}
+.card--empty .k{font:600 9.5px/1 var(--mono);letter-spacing:.22em;color:#6f8f9d;text-transform:uppercase}
+.card--empty .t{font-size:16px;font-weight:700;line-height:1.6;margin:10px 0 8px}
+.card--empty .s{font-size:12.5px;color:#8fa7b2;line-height:1.8;margin:0 0 16px}
+.card--empty .go{align-self:flex-start;font:700 12px var(--font);color:var(--accent2);text-decoration:none;display:inline-flex;gap:7px;align-items:center}
+.deliv{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.deliv span{font-size:11.5px;color:#b9cbd4;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+
+.proof{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.pf{border:1px solid var(--line);border-radius:16px;padding:20px;background:#071219}
+.pf .n{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1;color:var(--accent2)}
+.pf .l{margin-top:10px;font-size:13.5px;font-weight:600;line-height:1.6}
+.pf .s{margin-top:6px;font-size:12px;color:#8fa7b2;line-height:1.7}
+
+.tabs{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;margin:0 0 20px;background:rgba(8,17,23,.6)}
+.tabs button{appearance:none;border:0;background:transparent;color:#9fb4bf;font:700 11.5px var(--font);padding:9px 16px;border-radius:999px;cursor:pointer;transition:.22s}
+.tabs button.on{background:var(--accent);color:#fff}
+.offer{display:inline-flex;align-items:center;gap:9px;font:700 11.5px var(--font);color:#dff1f7;
+  border:1px solid rgba(44,129,160,.5);background:rgba(44,129,160,.14);padding:8px 14px;border-radius:999px;margin:0 0 24px}
+.offer i{width:6px;height:6px;border-radius:50%;background:var(--accent2);display:block}
+.plist{border-top:1px solid var(--line)}
+.prow{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--line);
+  transition:background .3s}
+.prow.hi{background:linear-gradient(to left,rgba(44,129,160,.1),transparent 70%)}
+.prow .n{font-size:15px;font-weight:600;line-height:1.5}
+.prow .d{font-size:12.5px;color:#8fa7b2;line-height:1.75;margin-top:5px;max-width:52ch}
+.prow .v{text-align:end;white-space:nowrap}
+.prow .v b{font-size:17px;font-weight:800;color:var(--accent2);letter-spacing:-.01em}
+.prow .v .u{font-size:11px;color:#8fa7b2;margin-inline-start:4px}
+.prow .v s{display:block;font-size:11.5px;color:#5d7583;margin-top:3px}
+.pnote{margin:18px 0 0;font-size:12px;color:#8fa7b2;line-height:1.8}
+
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 120% at 85% 0%,rgba(44,129,160,.2),transparent 62%)}
+.contact .in{position:relative;max-width:1160px;margin:0 auto}
+.contact h2{font-size:clamp(32px,5vw,66px)}
+.clinks{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:30px 0 0}
+.clink{display:flex;flex-direction:column;gap:7px;text-decoration:none;color:inherit;border:1px solid var(--line);
+  border-radius:14px;padding:17px 18px;background:rgba(7,18,25,.72);transition:.28s}
+.clink:hover{border-color:rgba(44,129,160,.6);transform:translateY(-2px)}
+.clink .k{font:600 9.5px/1 var(--mono);letter-spacing:.24em;color:#6f8f9d;text-transform:uppercase}
+.clink .t{font-size:14.5px;font-weight:600;direction:ltr;text-align:start}
+.clink .t.ar{direction:rtl}
+.contact .big{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:11px}
+
+footer{position:relative;z-index:4;background:#04070a;border-top:1px solid var(--line);padding:26px var(--pad) calc(env(safe-area-inset-bottom,0px) + 30px)}
+footer .in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  font-size:12px;color:#7c97a3}
+footer a{text-decoration:none;color:#a9c0cb}
+footer a:hover{color:#fff}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ---------- service sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(3,6,8,.66);backdrop-filter:blur(9px);opacity:0;transition:opacity .4s}
+.sheet.on .bd{opacity:1}
+.sheet .pn{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:#071119;border-inline-start:1px solid var(--line);
+  overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 26px) clamp(20px,4vw,34px) calc(env(safe-area-inset-bottom,0px) + 34px);
+  transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.85,.2,1)}
+.sheet.on .pn{transform:translateX(0)}
+.sheet .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);left:18px;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(11,26,36,.7);color:#dfeef4;display:grid;place-items:center;cursor:pointer}
+.sheet .x:hover{background:rgba(44,129,160,.35)}
+.sheet h3{font-family:var(--serif);font-size:clamp(30px,4vw,44px);margin:.1em 0 .1em;line-height:1.05}
+.sheet .sub{color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 24px}
+.sheet .blk{margin:0 0 26px}
+.sheet .blk .h{font:600 10px/1 var(--mono);letter-spacing:.26em;color:#6f8f9d;text-transform:uppercase;margin:0 0 12px}
+.sheet .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sheet .row b{color:var(--accent2);white-space:nowrap}
+.sheet .row .d{display:block;font-size:12px;color:#8fa7b2;margin-top:4px;line-height:1.7}
+.sheet .wcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:#08151d;font-size:13px;line-height:1.85;color:#b9cbd4}
+.sheet .wcard b{color:#fff}
+.sheet .cta{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.sheet .cta .btn{width:100%;padding:15px}
+.sheet .cta .ghost{justify-content:center}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .panel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:var(--pad);left:var(--pad);width:auto;
+    transform:translateY(16px);background:linear-gradient(to top,rgba(4,8,11,.94),rgba(4,8,11,.72) 70%,transparent);
+    padding:16px 0 0;border-radius:0}
+  .panel.on{transform:translateY(0)}
+  .panel h2{font-size:clamp(32px,9vw,44px)}
+  .panel .sub{font-size:13px;margin-bottom:14px}
+  .tags{margin-bottom:14px;gap:6px}
+  .tags li{font-size:10.5px;padding:6px 10px}
+  .price{margin-bottom:16px}
+  .btn,.ghost{padding:13px 18px;font-size:12px}
+  .readout{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 62px);left:var(--pad);font-size:9px;gap:10px}
+  .picker-hint{display:none}
+  .hero{min-height:100svh;padding-top:calc(env(safe-area-inset-top,0px) + 84px);align-items:center}
+  .hero p{font-size:13.5px;line-height:1.85}
+  .sect{padding-left:var(--pad);padding-right:var(--pad)}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card .meta .t{font-size:12.5px}
+  .card--empty{grid-column:1/-1}
+  .sheet .pn{width:100%;border:0}
+  .top-cta span{display:none}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .modes button{padding:7px 11px;font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hint i{animation:none}
+  #pre .bar i{animation-duration:2.4s}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="pre" aria-hidden="true">
+  <div class="in">
+    <img src="https://sharkmedia-eg.github.io/img/wordmark-white.svg" alt="SHARK MEDIA">
+    <div class="bar"><i></i></div>
+    <div class="lbl">LOADING THE RECORD</div>
+  </div>
+</div>
+
+<canvas id="gl"></canvas>
+<div class="veil"></div>
+
+<header class="topbar">
+  <a class="brand" href="https://sharkmedia-eg.github.io/" aria-label="شارك ميديا">
+    <img src="https://sharkmedia-eg.github.io/img/wordmark-white.svg" alt="SHARK MEDIA">
+  </a>
+  <div class="modes" role="tablist" aria-label="خدمات أو باكدجات">
+    <button type="button" class="on" data-mode="services" role="tab" aria-selected="true">الخدمات</button>
+    <button type="button" data-mode="packs" role="tab" aria-selected="false">الباكدجات</button>
+  </div>
+  <a class="top-cta" id="topwa" href="https://wa.me/201555033384" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a10.5 10.5 0 0 1-4.2-2.7 9 9 0 0 1-1.8-2.9c-.2-.6-.2-1.2 0-1.6.2-.4.9-1.1 1.2-1.2.3-.1.6-.1.8 0 .2.1.4.4.6.8l.6 1.4c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3-.1.5.2.4.6 1 1.1 1.5.6.5 1.2.9 1.6 1 .2.1.4 0 .5-.1l.5-.6c.2-.2.4-.2.6-.1l1.3.6c.4.2.6.3.7.5.1.2.1.7-.1 1.2Z"/></svg>
+    <span>واتساب</span>
+  </a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-in">
+      <div class="kicker">SHARK MEDIA · ALEXANDRIA</div>
+      <h1>ست خدمات.<br><span>أسطوانة واحدة.</span></h1>
+      <p>لف الأسطوانة، اختار الخدمة، وشوف الشغل والسعر. إنتاج إعلامي من الفكرة لحد آخر نسخة.</p>
+    </div>
+    <div class="hint"><span>SCROLL</span><i></i></div>
+  </section>
+
+
+  <section class="who" id="who">
+    <div class="in">
+      <div class="kicker">WHO WE ARE</div>
+      <h2>إنتاج إعلامي في الإسكندرية — اسكربت، تصوير، مونتاج، جرافيك، وميديا بايينج، من الفكرة لحد آخر نسخة.</h2>
+      <p>شركة شارك ميديا. فريق واحد بيمسك المشروع من أول السطر لحد النسخة اللي تتنشر.</p>
+    </div>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="stage-pin">
+      <aside class="panel" id="panel" aria-live="polite">
+        <div class="swap">
+          <div class="eyebrow"><b id="p-num">01</b><i></i><span id="p-en">SCRIPT</span></div>
+          <h2 id="p-name">كتابة الاسكربت</h2>
+          <p class="sub" id="p-sub">الفكرة تتحول لكلام واضح قدام الكاميرا.</p>
+          <ul class="tags" id="p-tags"></ul>
+          <div class="price" id="p-price"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="p-open">شوف الشغل والسعر</button>
+            <a class="ghost" id="p-wa" href="https://wa.me/201555033384" target="_blank" rel="noopener">واتساب</a>
+          </div>
+        </div>
+      </aside>
+      <div class="readout">
+        <span><b id="r-rpm">33.3</b> RPM</span>
+        <span class="sep"></span>
+        <span>TRACK <b id="r-track">01</b> / <span id="r-total">06</span></span>
+        <span class="sep"></span>
+        <span id="r-side">SIDE A · SERVICES</span>
+      </div>
+      <div class="picker-hint" id="picker-hint">SCROLL TO SPIN · CLICK A SLEEVE</div>
+    </div>
+  </section>
+
+  <section class="sect" id="work">
+    <div class="wrap">
+      <div class="kicker">THE WORK</div>
+      <h2>شغل من الخدمة اللي اخترتها</h2>
+      <p class="lead" id="work-lead"></p>
+      <div class="chips" id="work-chips"></div>
+      <div class="grid" id="work-grid"></div>
+      <div class="deliv" id="work-deliv"></div>
+    </div>
+  </section>
+
+  <section class="sect" id="proof">
+    <div class="wrap">
+      <div class="kicker">WHY US</div>
+      <h2>حاجات حقيقية، مش كلام</h2>
+      <div class="proof">
+        <div class="pf"><div class="n">10</div><div class="l">فيديوهات منشورة على قناتنا</div><div class="s">3 فيديوهات طويلة و7 شورتس. <a href="https://www.youtube.com/@elbakry-editor" target="_blank" rel="noopener" style="color:var(--accent2)">شوف القناة</a></div></div>
+        <div class="pf"><div class="n">16</div><div class="l">صفحة هوية لشركتنا</div><div class="s">لوجو وألوان وباترن وصفحة لكل منصة — نفس اللي بنعمله لغيرنا بنعمله لنفسنا الأول.</div></div>
+        <div class="pf"><div class="n">100%</div><div class="l">الأسعار معلنة</div><div class="s">كل سعر مكتوب على الموقع، من غير «كلمنا نتفق».</div></div>
+        <div class="pf"><div class="n">ALX</div><div class="l">من الإسكندرية</div><div class="s">تصوير في مكانك أو في الاستوديو، وتسليم أونلاين لأي محافظة.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="prices">
+    <div class="wrap">
+      <div class="kicker">PRICES</div>
+      <h2>أسعار واضحة من الأول</h2>
+      <p class="lead">الخدمة الواحدة بسعرها، والباقات الشهرية بسعرها. كل الأسعار بالجنيه المصري.</p>
+      <div class="offer"><i></i>خصم 50% لأول 3 عملاء</div>
+      <div class="tabs" id="price-tabs">
+        <button type="button" class="on" data-tab="single">خدمة واحدة</button>
+        <button type="button" data-tab="packs">باقات شهرية</button>
+      </div>
+      <div class="plist" id="price-list"></div>
+      <p class="pnote">الأسعار بالجنيه المصري، والعرض لأول 3 عملاء. الميديا بايينج نسبة من ميزانية الإعلان، والميزانية بتتدفع لميتا من حسابك انت.</p>
+    </div>
+  </section>
+
+  <section class="sect contact" id="contact">
+    <div class="in">
+      <div class="kicker">LET'S TALK</div>
+      <h2>قولنا على الشغل</h2>
+      <p class="lead">ابعت رسالة واحدة فيها اللي محتاجه، وإحنا نرد عليك بالسعر والمدة. مفيش التزام قبل ما توافق.</p>
+      <div class="big">
+        <a class="btn" id="contact-wa" href="https://wa.me/201555033384" target="_blank" rel="noopener">افتح واتساب وابعت رسالة</a>
+        <a class="ghost" href="tel:+201555033384">اتصل: 0155 503 3384</a>
+      </div>
+      <div class="clinks">
+        <a class="clink" href="https://wa.me/201555033384" target="_blank" rel="noopener"><span class="k">WHATSAPP</span><span class="t">+20 155 503 3384</span></a>
+        <a class="clink" href="mailto:sharkmedia.eg@gmail.com"><span class="k">EMAIL</span><span class="t">sharkmedia.eg@gmail.com</span></a>
+        <a class="clink" href="https://www.instagram.com/sharkmedia.eg/" target="_blank" rel="noopener"><span class="k">INSTAGRAM</span><span class="t">@sharkmedia.eg</span></a>
+        <a class="clink" href="https://www.facebook.com/sharkmedia.eg/" target="_blank" rel="noopener"><span class="k">FACEBOOK</span><span class="t">sharkmedia.eg</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 شارك ميديا · Shark Media — الإسكندرية، مصر</span>
+    <nav>
+      <a href="https://sharkmedia-eg.github.io/">الموقع</a>
+      <a href="https://sharkmedia-eg.github.io/services.html">الخدمات</a>
+      <a href="https://sharkmedia-eg.github.io/work.html">شغلنا</a>
+      <a href="https://sharkmedia-eg.github.io/contact.html">تواصل</a>
+      <a href="https://sharkmedia-eg.github.io/shark-media-3d/">الرحلة 3D</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+  <div class="bd" id="sheet-bd"></div>
+  <div class="pn">
+    <button class="x" id="sheet-x" aria-label="اقفل">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+    <div class="kicker" id="sheet-kicker">SERVICE</div>
+    <h3 id="sheet-name">—</h3>
+    <p class="sub" id="sheet-sub"></p>
+    <div class="blk"><div class="h">الشغل</div><div id="sheet-work"></div></div>
+    <div class="blk"><div class="h">السعر</div><div id="sheet-price"></div></div>
+    <div class="blk"><div class="h">اطلب</div>
+      <div class="cta">
+        <a class="btn" id="sheet-wa" href="https://wa.me/201555033384" target="_blank" rel="noopener">ابعت على واتساب</a>
+        <a class="ghost" href="tel:+201555033384">اتصل: 0155 503 3384</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* ============================================================
+   SHARK MEDIA — vinyl services page
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const WA = 'https://wa.me/201555033384';
+const wa = (t) => WA + (t ? '?text=' + encodeURIComponent(t) : '');
+
+/* ---------------- data (prices = content/prices.json of the live site) --------------- */
+const SERVICES = [
+  { id: 'script', ar: 'كتابة الاسكربت', en: 'SCRIPT', sub: 'الفكرة تتحول لكلام واضح قدام الكاميرا.',
+    tags: ['فكرة ومعالجة', 'اسكربت ريلز وإعلانات', 'تعديلات لحد التسليم'],
+    price: { from: true, v: '500', old: '1,000' }, icon: 'script',
+    deliv: ['فكرة ومعالجة', 'بحث ومراجع', 'اسكربت 30–60 ثانية', 'هوكات بديلة', 'كابشن جاهز للنشر'] },
+  { id: 'shoot', ar: 'تصوير', en: 'FILM', sub: 'كادر نظيف، إضاءة مظبوطة، وصوت واضح.',
+    tags: ['ريلز وفيديوهات قصيرة', 'منتجات وأكل', 'موبايل أو كاميرا'],
+    price: { from: true, v: '2,400', old: '4,800' }, icon: 'shoot',
+    deliv: ['3 ساعات تصوير', 'كاميرا وإضاءة وصوت', 'منتجات وأكل', 'مقابلات', 'تصوير في مكانك'] },
+  { id: 'edit', ar: 'مونتاج', en: 'EDIT', sub: 'إيقاع يخلي الناس تكمّل للآخر.',
+    tags: ['مونتاج ريلز وفيديوهات', 'تصحيح ألوان', 'صوت وسبتايتل'],
+    price: { from: true, v: '500', old: '1,000' }, icon: 'edit',
+    deliv: ['مونتاج ريلز', 'تصحيح ألوان', 'صوت وموسيقى', 'سبتايتل ومؤثرات', 'نسخ لكل المقاسات'] },
+  { id: 'graphic', ar: 'جرافيك وموشن', en: 'DESIGN', sub: 'هوية وجرافيك متحرك يشرح الفكرة في ثواني.',
+    tags: ['تصميم بوستات', 'هوية بصرية', 'موشن جرافيك'],
+    price: { from: true, v: '300', old: '600' }, icon: 'graphic',
+    deliv: ['تصميم بوستات', 'هوية بصرية كاملة', 'موشن جرافيك', 'إنفوجرافيك', 'أي مقاس لسوشيال'] },
+  { id: 'media', ar: 'ميديا بايينج', en: 'MEDIA BUYING', sub: 'إعلانك يوصل للناس الصح بأقل تكلفة.',
+    tags: ['حملات فيسبوك وإنستجرام', 'استهداف الجمهور', 'متابعة النتائج'],
+    price: { v: '20%', tail: 'من ميزانية الإعلان' }, icon: 'buying',
+    deliv: ['حملات فيسبوك وإنستجرام', 'استهداف الجمهور', 'اختبار إعلانات', 'متابعة النتائج', 'تقرير أداء'] },
+  { id: 'ai', ar: 'خدمة AI', en: 'AI · NEW SLOT', sub: 'شغل بالذكاء الاصطناعي: فيديو وأفاتار ومونتاج أسرع.',
+    tags: ['اسم الخدمة مؤقت', 'تحت التجهيز', 'اسألنا عليها'],
+    price: { soon: true, v: 'قريبًا' }, icon: 'ai', soon: true,
+    deliv: ['فيديوهات AI', 'أفاتار ومحتوى', 'مونتاج بمساعدة AI', 'تحت التجهيز'] },
+];
+
+const PACKS = [
+  { id: 'starter', ar: 'باقة البداية', en: 'STARTER · MONTHLY', sub: 'تصميمين وريلين مونتاج على مادة العميل، من غير تصوير، وجدول نشر.',
+    tags: ['تصميمين', 'ريلين مونتاج', 'جدول نشر'], price: { v: '1,750', unit: 'في الشهر', old: '3,500' }, icon: 'graphic',
+    deliv: ['تصميمين', 'ريلين مونتاج', 'جدول نشر شهري'] },
+  { id: 'content', ar: 'باقة المحتوى', en: 'CONTENT · MONTHLY', sub: '4 تصاميم، 4 ريلز مونتاج على مادة العميل من غير تصوير، وجدول نشر.',
+    tags: ['4 تصاميم', '4 ريلز', 'جدول نشر'], price: { v: '3,500', unit: 'في الشهر', old: '7,000' }, icon: 'edit',
+    deliv: ['4 تصاميم', '4 ريلز مونتاج', 'جدول نشر شهري'] },
+  { id: 'growth', ar: 'باقة النمو', en: 'GROWTH · MONTHLY', sub: '8 تصميم، 8 ريلز من يوم تصوير ومونتاجهم، إدارة الرسايل، وإدارة الإعلانات.',
+    tags: ['8 تصاميم', '8 ريلز', 'إدارة إعلانات'], price: { v: '6,000', unit: 'في الشهر', old: '12,000' }, icon: 'shoot',
+    deliv: ['8 تصاميم', '8 ريلز من يوم تصوير', 'إدارة الرسايل', 'إدارة الإعلانات'] },
+  { id: 'partner', ar: 'باقة الشريك', en: 'PARTNER · MONTHLY', sub: '12 تصميم، و12 ريلز من يومين تصوير، وتقرير كل أسبوع واسكربت لكل فيديو.',
+    tags: ['12 تصميم', '12 ريل', 'تقرير أسبوعي'], price: { v: '10,000', unit: 'في الشهر', old: '20,000' }, icon: 'buying',
+    deliv: ['12 تصميم', '12 ريلز من يومين تصوير', 'اسكربت لكل فيديو', 'تقرير كل أسبوع'] },
+];
+
+const PRICES = {
+  single: [
+    { id: 'script-reel', n: 'اسكربت ريل أو إعلان قصير', v: '500', old: '1,000', d: 'هوك من أول ثواني، اسكربت 30–60 ثانية، ملاحظات تصوير وكابشن جاهز، ومراجعة واحدة.', svc: 'script' },
+    { id: 'script-video', n: 'اسكربت فيديو تعريفي', v: '1,500', old: '3,000', d: 'اسكربت لحد 3 دقايق بترتيب المشاهد وملاحظات التصوير، مع كابشن ومراجعة واحدة.', svc: 'script' },
+    { id: 'script-lecture', n: 'اسكربت محاضرة', v: '1,000', old: '2,000', d: 'اسكربت محاضرة كامل بالفواصل والأسئلة، ونسخة قصيرة للسوشيال.', svc: 'script' },
+    { id: 'hour', n: 'تصوير 3 ساعات', v: '2,400', old: '4,800', d: 'تصوير بكاميرا وإضاءة وصوت، من غير مونتاج.', svc: 'shoot' },
+    { id: 'day', n: 'يوم تصوير كامل', v: '6,000', old: '12,000', d: '8 ساعات تصوير، بتاخد اللي اتصوّر من غير عدد فيديوهات محدد، من غير مونتاج.', svc: 'shoot' },
+    { id: 'reel-edit', n: 'مونتاج ريل', v: '500', old: '1,000', d: 'مونتاج على مادة العميل، من غير تصوير.', svc: 'edit' },
+    { id: 'graphic', n: 'تصميم جرافيك', v: '300', old: '600', d: 'أي مقاس لسوشيال ميديا، من غير حد أقصى للعدد.', svc: 'graphic' },
+    { id: 'media', n: 'ميديا بايينج', v: '20%', unit: 'من ميزانية الإعلان', d: 'إدارة الحملة والاستهداف والاختبار والتقرير. الميزانية بتتدفع لميتا من حسابك انت.', svc: 'media' },
+    { id: 'web', n: 'موقع احترافي', v: '8,000', old: '16,000', d: 'تصميم على هوية شركتك لحد 5 صفحات، تسليم في أسبوعين، والدومين والاستضافة باسمك.', svc: null },
+  ],
+  packs: PACKS.map(p => ({ id: p.id, n: p.ar, v: p.price.v, old: p.price.old, unit: p.price.unit, d: p.sub, svc: null })),
+};
+
+const WORK = {
+  edit: [
+    { k: 'SHORT', t: 'الشرط الجزائي', s: 'ريل — مونتاج', img: 'https://i.ytimg.com/vi/0QmIzKpasGY/hqdefault.jpg', url: 'https://www.youtube.com/shorts/0QmIzKpasGY' },
+    { k: 'SHORT', t: 'الابتزاز الالكتروني', s: 'ريل — مونتاج', img: 'https://i.ytimg.com/vi/rrCv8n2J4P0/hqdefault.jpg', url: 'https://www.youtube.com/shorts/rrCv8n2J4P0' },
+    { k: 'VIDEO', t: 'Antro ai', s: 'فيديو طويل — مونتاج', img: 'https://i.ytimg.com/vi/IHcxwJhtZIA/hqdefault.jpg', url: 'https://www.youtube.com/watch?v=IHcxwJhtZIA' },
+  ],
+  graphic: [
+    { k: 'IDENTITY', t: 'هوية شارك ميديا', s: 'لوجو + دليل هوية 16 صفحة + باترن', img: 'https://sharkmedia-eg.github.io/img/logo-horizontal-white.png', url: 'https://sharkmedia-eg.github.io/' },
+  ],
+};
+
+/* ---------------- 3d engine ---------------- */
+let THREE = null;
+try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js'); }
+catch (err) { console.warn('three.js did not load — running without 3D', err); }
+
+const TAU = Math.PI * 2;
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const AR = (n) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+function drawIcon(x, name, cx, cy, s) {
+  x.save(); x.translate(cx, cy); x.lineCap = 'round'; x.lineJoin = 'round';
+  const w = Math.max(5, s * 0.028);
+  x.strokeStyle = '#ffffff'; x.fillStyle = 'none'; x.lineWidth = w;
+  if (name === 'script') {
+    const W = s * .62, H = s * .8;
+    x.beginPath(); x.roundRect(-W/2, -H/2, W, H, s*.05); x.stroke();
+    for (let i = 0; i < 4; i++) {
+      x.beginPath(); x.moveTo(-W*.3, -H*.28 + i*H*.17); x.lineTo(W*(i===3?.05:.3), -H*.28 + i*H*.17);
+      x.strokeStyle = i === 2 ? '#9BD7E4' : 'rgba(255,255,255,.85)'; x.stroke();
+    }
+  } else if (name === 'shoot') {
+    const W = s*.72, H = s*.46;
+    x.beginPath(); x.roundRect(-W/2, -H/2, W, H, s*.05); x.stroke();
+    x.beginPath(); x.moveTo(-W*.28, -H/2); x.lineTo(-W*.2, -H/2 - s*.1); x.lineTo(W*.2, -H/2 - s*.1); x.lineTo(W*.28, -H/2); x.stroke();
+    x.beginPath(); x.arc(0, 0, s*.16, 0, TAU); x.stroke();
+    x.beginPath(); x.arc(0, 0, s*.07, 0, TAU); x.fillStyle = '#9BD7E4'; x.fill();
+  } else if (name === 'edit') {
+    const W = s*.76, H = s*.46;
+    x.beginPath(); x.roundRect(-W/2, -H/2, W, H, s*.03); x.stroke();
+    for (let i = 0; i < 5; i++) {
+      const px = -W/2 + W*(.12 + i*.19);
+      x.beginPath(); x.rect(px - W*.035, -H/2 + H*.10, W*.07, H*.16); x.strokeStyle = 'rgba(255,255,255,.75)'; x.stroke();
+      x.beginPath(); x.rect(px - W*.035, H/2 - H*.26, W*.07, H*.16); x.stroke();
+    }
+    x.beginPath(); x.moveTo(-W*.28, 0); x.lineTo(W*.28, 0); x.strokeStyle = '#9BD7E4'; x.lineWidth = w*1.4; x.stroke();
+  } else if (name === 'graphic') {
+    x.beginPath(); x.arc(-s*.14, -s*.1, s*.2, 0, TAU); x.stroke();
+    x.beginPath(); x.roundRect(s*.02, -s*.28, s*.34, s*.34, s*.03); x.strokeStyle = '#9BD7E4'; x.stroke();
+    x.beginPath(); x.moveTo(-s*.28, s*.26); x.lineTo(-s*.06, s*.26); x.lineTo(-s*.17, s*.04); x.closePath(); x.stroke();
+  } else if (name === 'buying') {
+    x.beginPath(); x.arc(0, 0, s*.3, 0, TAU); x.stroke();
+    x.beginPath(); x.arc(0, 0, s*.16, 0, TAU); x.strokeStyle = '#9BD7E4'; x.stroke();
+    x.beginPath(); x.moveTo(-s*.3, s*.3); x.lineTo(s*.3, -s*.3); x.moveTo(s*.06, -s*.3); x.lineTo(s*.3, -s*.3); x.lineTo(s*.3, -s*.06); x.stroke();
+  } else {
+    const W = s*.56;
+    x.beginPath(); x.roundRect(-W/2, -W/2, W, W, s*.05); x.stroke();
+    x.beginPath(); x.roundRect(-W*.24, -W*.24, W*.48, W*.48, s*.03); x.strokeStyle = '#9BD7E4'; x.stroke();
+    for (let i = -1; i <= 1; i++) {
+      const o = i * W*.24;
+      x.beginPath(); x.moveTo(o, -W/2); x.lineTo(o, -W/2 - s*.09); x.moveTo(o, W/2); x.lineTo(o, W/2 + s*.09);
+      x.moveTo(-W/2, o); x.lineTo(-W/2 - s*.09, o); x.moveTo(W/2, o); x.lineTo(W/2 + s*.09, o); x.strokeStyle = 'rgba(255,255,255,.7)'; x.stroke();
+    }
+  }
+  x.restore();
+}
+
+function texGrooves() {
+  const S = 2048, c = mk(S, S), x = c.getContext('2d'), cx = S/2, cy = S/2, R = S/2;
+  x.fillStyle = '#04070a'; x.fillRect(0, 0, S, S);
+  const g = x.createRadialGradient(cx*.86, cy*.7, R*.04, cx, cy, R);
+  g.addColorStop(0, '#121b23'); g.addColorStop(.42, '#0a1015'); g.addColorStop(1, '#04070a');
+  x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.fill();
+  for (let r = R*.29; r < R*.998; r += 1.08) {
+    x.beginPath(); x.arc(cx, cy, r, 0, TAU);
+    x.strokeStyle = 'rgba(196,226,238,' + (0.010 + Math.random()*0.030).toFixed(3) + ')';
+    x.lineWidth = .9; x.stroke();
+  }
+  for (let r = R*.31; r < R*.99; r += R*.053) {
+    x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.strokeStyle = 'rgba(0,0,0,.6)'; x.lineWidth = 3.4; x.stroke();
+    x.beginPath(); x.arc(cx, cy, r + 2.6, 0, TAU); x.strokeStyle = 'rgba(205,232,244,.055)'; x.lineWidth = 1.6; x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function texRough() {
+  const S = 1024, c = mk(S, S), x = c.getContext('2d'), cx = S/2, cy = S/2, R = S/2;
+  x.fillStyle = '#5a5a5a'; x.fillRect(0, 0, S, S);
+  for (let r = R*.29; r < R*.998; r += 2.1) {
+    const v = 52 + Math.floor(Math.random()*96);
+    x.beginPath(); x.arc(cx, cy, r, 0, TAU);
+    x.strokeStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; x.lineWidth = 1.5; x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); return t;
+}
+
+function texNormal() {
+  const S = 1024, c = mk(S, S), x = c.getContext('2d'), img = x.createImageData(S, S), d = img.data;
+  const cx = S/2, cy = S/2, f = TAU / 2.35;
+  for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+    const i = (py*S + px)*4, dx = px - cx, dy = py - cy, r = Math.hypot(dx, dy);
+    if (r < S*.29 || r > S*.499) { d[i] = 128; d[i+1] = 128; d[i+2] = 255; d[i+3] = 255; continue; }
+    const s = Math.sin(r*f) * .8, ux = dx/r, uy = dy/r;
+    d[i] = 128 + ux*s*127; d[i+1] = 128 + uy*s*127; d[i+2] = 255; d[i+3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  return new THREE.CanvasTexture(c);
+}
+
+function texEnv() {
+  const w = 1024, h = 512, c = mk(w, h), x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#0e1d26'); g.addColorStop(.5, '#070e13'); g.addColorStop(1, '#03060a');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const blob = (bx, by, r, col) => {
+    const rg = x.createRadialGradient(bx, by, 0, bx, by, r);
+    rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(bx - r, by - r, r*2, r*2);
+  };
+  blob(w*.09, h*.44, h*.62, 'rgba(198,238,248,.92)');
+  blob(w*.02, h*.52, h*.34, 'rgba(120,205,228,.75)');
+  blob(w*.52, h*.08, h*.34, 'rgba(255,255,255,.6)');
+  blob(w*.80, h*.58, h*.30, 'rgba(60,110,130,.4)');
+  const t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function texCover(item, i, total) {
+  const S = 1024, c = mk(S, S), x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, S, S);
+  g.addColorStop(0, '#143a4c'); g.addColorStop(.52, '#0c2330'); g.addColorStop(1, '#061017');
+  x.fillStyle = g; x.fillRect(0, 0, S, S);
+  x.save(); x.globalAlpha = .07; x.strokeStyle = '#9BD7E4'; x.lineWidth = 2;
+  for (let r = 60; r < 1500; r += 44) { x.beginPath(); x.arc(S*.5, S*1.05, r, Math.PI, TAU); x.stroke(); }
+  x.restore();
+  x.strokeStyle = 'rgba(155,215,228,.16)'; x.lineWidth = 3; x.strokeRect(40, 40, S-80, S-80);
+  x.fillStyle = 'rgba(200,228,240,.6)'; x.font = '500 22px ui-monospace, monospace';
+  x.textAlign = 'left'; x.fillText('S H A R K   M E D I A', 78, 112);
+  x.textAlign = 'right'; x.fillText(String(i+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0'), S-78, 112);
+  drawIcon(x, item.icon, S*.5, S*.40, S*.66);
+  x.fillStyle = '#2C81A0'; x.fillRect(78, S-300, 92, 4);
+  x.textAlign = 'left'; x.fillStyle = '#fff';
+  x.font = '700 96px Amiri, "Times New Roman", serif';
+  x.fillText(item.ar, 78, S-192);
+  const p = item.price;
+  const line = p.soon ? 'قريبًا' : (p.tail ? p.v + ' ' + p.tail : 'من ' + p.v + ' ج.م');
+  x.font = '700 34px "Montserrat Arabic", system-ui, sans-serif'; x.fillStyle = '#9BD7E4';
+  x.fillText(line, 78, S-118);
+  if (p.old) {
+    const w = x.measureText(line).width;
+    x.font = '400 28px "Montserrat Arabic", system-ui, sans-serif';
+    x.fillStyle = 'rgba(170,196,206,.55)'; x.fillText(p.old, 78 + w + 24, S-118);
+    const w2 = x.measureText(p.old).width;
+    x.strokeStyle = 'rgba(170,196,206,.55)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(78 + w + 20, S-128); x.lineTo(78 + w + 28 + w2, S-128); x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function texLabel() {
+  const S = 1024, c = mk(S, S), x = c.getContext('2d');
+  x.fillStyle = '#0B1A24'; x.beginPath(); x.arc(512, 512, 511, 0, TAU); x.fill();
+  x.strokeStyle = 'rgba(155,215,228,.16)'; x.lineWidth = 3;
+  [486, 330, 314].forEach(r => { x.beginPath(); x.arc(512, 512, r, 0, TAU); x.stroke(); });
+  x.textAlign = 'center'; x.fillStyle = '#ffffff';
+  x.font = '800 150px "Montserrat Arabic", system-ui, sans-serif';
+  x.fillText('SHARK', 512, 476);
+  x.font = '600 48px ui-monospace, monospace'; x.fillStyle = '#9BD7E4';
+  x.fillText('M E D I A', 512, 540);
+  x.font = '500 30px ui-monospace, monospace'; x.fillStyle = 'rgba(200,228,240,.5)';
+  x.fillText('33⅓ RPM · SIDE A', 512, 404);
+  x.fillText('ALEXANDRIA · EGYPT', 512, 632);
+  x.fillStyle = '#04070a'; x.beginPath(); x.arc(512, 512, 24, 0, TAU); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function texCassette() {
+  const W = 512, H = 330, c = mk(W, H), x = c.getContext('2d');
+  x.fillStyle = '#12181d'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(200,228,240,.18)'; x.lineWidth = 3; x.strokeRect(10, 10, W-20, H-20);
+  x.fillStyle = '#0a0f13'; x.beginPath(); x.roundRect(60, 60, W-120, 150, 12); x.fill();
+  x.strokeStyle = 'rgba(155,215,228,.25)'; x.lineWidth = 2; x.stroke();
+  [0.34, 0.66].forEach(f => {
+    x.beginPath(); x.arc(W*f, 135, 46, 0, TAU); x.fillStyle = '#1c262d'; x.fill();
+    x.beginPath(); x.arc(W*f, 135, 14, 0, TAU); x.fillStyle = '#0a0f13'; x.fill();
+    x.strokeStyle = 'rgba(155,215,228,.35)'; x.lineWidth = 2; x.beginPath(); x.arc(W*f, 135, 46, 0, TAU); x.stroke();
+  });
+  x.fillStyle = 'rgba(155,215,228,.8)'; x.font = '600 22px ui-monospace, monospace'; x.textAlign = 'center';
+  x.fillText('SHARK · SIDE A', W/2, 268);
+  x.fillStyle = '#2C81A0'; x.fillRect(W/2-40, 285, 80, 3);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+let renderer, scene, camera, discGroup, coverGroup, covers = [], needle, spot, spotTarget, tipGlow;
+const R = 34, ACTIVE = 0.34;
+let rot = 0, vel = 0, targetRot = 0, step = TAU / 6, count = 6;
+
+async function init3D() {
+  const canvas = $('#gl');
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 1.75 : 2);
+  renderer.setPixelRatio(dpr);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.24;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05080b);
+  scene.fog = new THREE.Fog(0x05080b, 70, 165);
+
+  camera = new THREE.PerspectiveCamera(34, window.innerWidth/window.innerHeight, .1, 500);
+  frameCamera();
+
+  const env = texEnv();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromEquirectangular(env).texture;
+  env.dispose(); pmrem.dispose();
+
+  scene.add(new THREE.HemisphereLight(0x24424f, 0x02060a, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 2.1);
+  key.position.set(-22, 46, 30); key.castShadow = true;
+  key.shadow.mapSize.set(window.innerWidth < 800 ? 1024 : 2048, window.innerWidth < 800 ? 1024 : 2048);
+  const sc = key.shadow.camera; sc.left = -52; sc.right = 52; sc.top = 52; sc.bottom = -52; sc.near = 1; sc.far = 160;
+  key.shadow.bias = -0.0006; key.shadow.radius = 3;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x9BE6F7, 4.2); rim.position.set(-42, 18, 10); scene.add(rim);
+  const under = new THREE.PointLight(0x4FB6D6, 120, 70, 2); under.position.set(-10, 8, 18); scene.add(under);
+  const fill = new THREE.DirectionalLight(0x6FA9C4, .5); fill.position.set(30, 20, -30); scene.add(fill);
+
+  discGroup = new THREE.Group(); scene.add(discGroup);
+
+  const discGeo = new THREE.CylinderGeometry(R, R, 1.1, 200, 1, false);
+  const top = new THREE.MeshPhysicalMaterial({
+    map: texGrooves(), roughnessMap: texRough(), normalMap: texNormal(),
+    normalScale: new THREE.Vector2(.7, .7), metalness: .5, roughness: .92,
+    clearcoat: .65, clearcoatRoughness: .38, envMapIntensity: 1.25,
+  });
+  const side = new THREE.MeshStandardMaterial({ color: 0x080c10, metalness: .92, roughness: .3 });
+  const disc = new THREE.Mesh(discGeo, [side, top, side]);
+  disc.position.y = -.55; disc.receiveShadow = true; discGroup.add(disc);
+
+  const label = new THREE.Mesh(new THREE.CircleGeometry(9.7, 96),
+    new THREE.MeshStandardMaterial({ map: texLabel(), metalness: .15, roughness: .55, envMapIntensity: .8 }));
+  label.rotation.x = -Math.PI/2; label.position.y = .02; discGroup.add(label);
+
+  const lineMat = new THREE.MeshStandardMaterial({ color: 0x2b4d5c, metalness: .6, roughness: .5, transparent: true, opacity: .55 });
+  for (let i = 0; i < 6; i++) {
+    const a = i * TAU/6;
+    const ln = new THREE.Mesh(new THREE.BoxGeometry(R*.68, .05, .22), lineMat);
+    ln.position.set(Math.cos(a)*R*.64, .03, Math.sin(a)*R*.64);
+    ln.rotation.y = -a; discGroup.add(ln);
+  }
+
+  const rimRing = new THREE.Mesh(new THREE.TorusGeometry(R, .42, 10, 240),
+    new THREE.MeshBasicMaterial({ color: 0x9BD7E4, transparent: true, opacity: .5 }));
+  rimRing.rotation.x = Math.PI/2; rimRing.position.y = -.1; discGroup.add(rimRing);
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(R + .06, .34, 8, 160, Math.PI*.42),
+    new THREE.MeshBasicMaterial({ color: 0xd6f6ff, transparent: true, opacity: .5, blending: THREE.AdditiveBlending }));
+  arc.rotation.x = Math.PI/2; arc.rotation.z = Math.PI*1.02; arc.position.y = -.1; discGroup.add(arc);
+
+  coverGroup = new THREE.Group(); discGroup.add(coverGroup);
+  buildCovers();
+
+  // scattered props
+  const cassMat = new THREE.MeshStandardMaterial({ map: texCassette(), metalness: .35, roughness: .6 });
+  const cassSide = new THREE.MeshStandardMaterial({ color: 0x0d1418, metalness: .3, roughness: .7 });
+  [[0.78, 2.1, .34], [0.86, 4.4, -.5], [0.72, 5.5, 1.1]].forEach(([rr, ang, tilt]) => {
+    const cm = new THREE.Mesh(new THREE.BoxGeometry(7.6, .5, 4.9), [cassSide, cassSide, cassMat, cassSide, cassSide, cassSide]);
+    cm.position.set(Math.cos(ang)*R*rr, .3, Math.sin(ang)*R*rr); cm.rotation.y = tilt; cm.castShadow = true; discGroup.add(cm);
+  });
+  const sleeveMat = new THREE.MeshStandardMaterial({ map: texCover(SERVICES[3], 3, 6), metalness: .2, roughness: .8 });
+  const sleeve = new THREE.Mesh(new THREE.BoxGeometry(12, .3, 12), [cassSide, cassSide, sleeveMat, cassSide, cassSide, cassSide]);
+  sleeve.position.set(Math.cos(5.9)*R*.46, .18, Math.sin(5.9)*R*.46); sleeve.rotation.y = .5; sleeve.receiveShadow = true; discGroup.add(sleeve);
+
+  const cablePts = [];
+  for (let i = 0; i <= 26; i++) {
+    const a = 2.6 + i * .34, rr = R * (.80 + .035*Math.sin(i*.7));
+    cablePts.push(new THREE.Vector3(Math.cos(a)*rr, .35, Math.sin(a)*rr));
+  }
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts), 120, .17, 8, false),
+    new THREE.MeshStandardMaterial({ color: 0x1d2b33, metalness: .4, roughness: .55 }));
+  discGroup.add(cable);
+
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(.95, 20, 16),
+    new THREE.MeshStandardMaterial({ color: 0x2C81A0, emissive: 0x1b5f79, emissiveIntensity: .8, roughness: .35, metalness: .2 }));
+  dot.position.set(Math.cos(1.35)*R*.34, .95, Math.sin(1.35)*R*.34); discGroup.add(dot);
+
+  // tonearm
+  needle = new THREE.Group(); needle.position.set(33.5, 1.5, 13.5); scene.add(needle);
+  const baseMat = new THREE.MeshStandardMaterial({ color: 0x141c22, metalness: .85, roughness: .35 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.4, 2.6, 40), baseMat); needle.add(base);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(2.4, .18, 8, 40),
+    new THREE.MeshBasicMaterial({ color: 0x9BD7E4, transparent: true, opacity: .55 }));
+  collar.rotation.x = Math.PI/2; collar.position.y = 1.35; needle.add(collar);
+  const armMat = new THREE.MeshStandardMaterial({ color: 0xc9d8de, metalness: .95, roughness: .22 });
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(16.5, .4, .5), armMat);
+  arm.position.set(8.2, 1.6, 0); needle.add(arm);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(3.2, .7, 1.7),
+    new THREE.MeshStandardMaterial({ color: 0xe8f3f7, metalness: .6, roughness: .35 }));
+  head.position.set(17.1, 1.5, 0); head.rotation.z = -.08; needle.add(head);
+  const stylus = new THREE.Mesh(new THREE.ConeGeometry(.28, 1.5, 10),
+    new THREE.MeshStandardMaterial({ color: 0xdfeef4, metalness: .8, roughness: .3 }));
+  stylus.position.set(18.4, .8, 0); stylus.rotation.z = Math.PI; needle.add(stylus);
+  tipGlow = new THREE.Mesh(new THREE.SphereGeometry(.75, 14, 12),
+    new THREE.MeshBasicMaterial({ color: 0xbfefff, transparent: true, opacity: .55, blending: THREE.AdditiveBlending }));
+  tipGlow.position.set(18.5, .55, 0); needle.add(tipGlow);
+
+  spot = new THREE.SpotLight(0xffffff, 90, 120, .55, .95, 1.3);
+  spot.castShadow = false; scene.add(spot);
+  spotTarget = new THREE.Object3D(); scene.add(spotTarget); spot.target = spotTarget;
+
+  rot = ACTIVE - .6; targetRot = ACTIVE;
+  renderer.render(scene, camera);
+  window.addEventListener('resize', onResize);
+  onResize();
+  animate();
+}
+
+function buildCovers() {
+  covers.forEach(c => {
+    coverGroup.remove(c);
+    c.geometry.dispose();
+    (Array.isArray(c.material) ? c.material : [c.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+  });
+  covers = [];
+  const total = data.length, size = total === 4 ? 9.6 : 8.4, radius = 22;
+  data.forEach((item, i) => {
+    const a = i * step;
+    const front = new THREE.MeshStandardMaterial({ map: texCover(item, i, total), metalness: .28, roughness: .52, envMapIntensity: 1 });
+    const edge = new THREE.MeshStandardMaterial({ color: 0x0a1720, metalness: .7, roughness: .4 });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(size, size, .55), [edge, edge, edge, edge, front, edge]);
+    mesh.position.set(Math.cos(a) * radius, size / 2 + .3, Math.sin(a) * radius);
+    mesh.rotation.x = -.06;
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    mesh.userData.idx = i;
+    coverGroup.add(mesh); covers.push(mesh);
+  });
+}
+
+function frameCamera() {
+  const a = window.innerWidth / window.innerHeight;
+  if (a < .9) { camera.fov = 46; camera.position.set(2, 46, 74); camera.lookAt(2, 3, 8); }
+  else { camera.fov = 31; camera.position.set(3, 42, 71); camera.lookAt(18, 0, 2); }
+  camera.updateProjectionMatrix();
+  camera.rotateZ(-.05);
+}
+
+function onResize() {
+  if (!renderer) return;
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  camera.aspect = window.innerWidth / window.innerHeight;
+  frameCamera();
+}
+
+let renderActive = true, lastT = performance.now(), prevRot = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  if (!renderer || !renderActive) return;
+  const now = performance.now();
+  const dt = Math.min(.06, Math.max(.001, (now - lastT) / 1000));
+  lastT = now;
+  prevRot = rot;
+  if (pinnedNow) {
+    const a = 1 - Math.exp(-dt * 7.5);
+    rot += (targetRot - rot) * a;
+  } else { rot += dt * .12; }
+  vel = (rot - prevRot) / dt;
+  discGroup.rotation.y = rot;
+  covers.forEach((c, i) => {
+    c.rotation.y = -rot;
+    const on = i === idx;
+    const want = on ? 1.075 : 1;
+    c.scale.setScalar(c.scale.x + (want - c.scale.x) * Math.min(1, dt * 6));
+    if (c.material[4]) {
+      c.material[4].emissive = c.material[4].emissive || new THREE.Color();
+      c.material[4].emissive.setRGB(on ? .025 : 0, on ? .06 : 0, on ? .075 : 0);
+    }
+  });
+  const wa2 = idx * step - rot;
+  const tx = Math.cos(wa2) * 27.4, tz = Math.sin(wa2) * 27.4;
+  needle.rotation.y = Math.atan2(-(tz - 13.5), tx - 33.5);
+  spotTarget.position.set(tx, 0, tz);
+  spot.position.set(tx * .8, 30, tz * .8 + 9);
+  tipGlow.material.opacity = .35 + Math.sin(performance.now() * .004) * .18;
+  const rpm = 33.3 + Math.min(160, Math.abs(vel) * 9);
+  $('#r-rpm').textContent = rpm.toFixed(1);
+  renderer.render(scene, camera);
+}
+
+/* ---------------- UI ---------------- */
+let mode = 'services', data = SERVICES, idx = 0, priceTab = 'single', panelOn = false, pinnedNow = false, snapT = null;
+
+function priceHTML(p) {
+  if (p.soon) return '<span class="soon">قريبًا · تحت التجهيز</span>';
+  if (p.tail) return '<b>' + p.v + '</b><span class="cur">' + p.tail + '</span>';
+  return '<span class="from">من</span><b>' + p.v + '</b><span class="cur">ج.م</span>'
+    + (p.old ? '<s>' + p.old + '</s>' : '') + (p.unit ? '<span class="cur">' + p.unit + '</span>' : '');
+}
+
+function paintPanel() {
+  const it = data[idx], P = $('#panel');
+  P.classList.add('swapping');
+  $('#p-num').textContent = String(idx + 1).padStart(2, '0');
+  $('#p-en').textContent = it.en;
+  $('#p-name').textContent = it.ar;
+  $('#p-sub').textContent = it.sub;
+  $('#p-tags').innerHTML = it.tags.map(t => '<li>' + t + '</li>').join('');
+  $('#p-price').innerHTML = priceHTML(it.price);
+  $('#p-wa').href = wa('عايز أعرف أكتر عن ' + it.ar + ' من شارك ميديا');
+  $('#r-track').textContent = String(idx + 1).padStart(2, '0');
+  $('#r-total').textContent = String(data.length).padStart(2, '0');
+  $('#r-side').textContent = mode === 'services' ? 'SIDE A · SERVICES' : 'SIDE B · PACKAGES';
+  requestAnimationFrame(() => requestAnimationFrame(() => P.classList.remove('swapping')));
+}
+
+function paintWork() {
+  const it = data[idx];
+  $('#work-chips').innerHTML = data.map((d, i) =>
+    `<button type="button" data-i="${i}" class="${i === idx ? 'on' : ''}">${d.ar}</button>`).join('');
+  $('#work-lead').textContent = mode === 'services'
+    ? 'نماذج من شغلنا في ' + it.ar + '، والأسعار اللي بتتدفع فعلاً.'
+    : 'الشغل اللي بيتعمل كل شهر جوه الباكدجات.';
+  const items = WORK[it.id] || (mode === 'packs' ? WORK.edit : null);
+  let html = '';
+  if (items && items.length) {
+    html = items.map(w => `<a class="card" href="${w.url}" target="_blank" rel="noopener">
+      <div class="thumb" style="background-image:url('${w.img}')"><div class="play"><span><svg viewBox="0 0 10 12" width="10" height="12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></span></div></div>
+      <div class="meta"><div class="k">${w.k}</div><div class="t">${w.t}</div><div class="s">${w.s}</div></div></a>`).join('');
+    if (it.id === 'edit') html += `<a class="card card--empty" href="https://www.youtube.com/@elbakry-editor" target="_blank" rel="noopener">
+      <div class="k">MORE</div><div><div class="t">كل الشغل على القناة</div>
+      <div class="s">10 فيديوهات منشورة: شورتس وفيديوهات طويلة.</div></div>
+      <span class="go">افتح يوتيوب ←</span></a>`;
+  } else {
+    html = `<div class="card card--empty">
+      <div class="k">PORTFOLIO</div>
+      <div><div class="t">نماذج ${it.ar} بتتجهز</div>
+      <div class="s">بنحضّر النماذج دلوقتي. ابعتلنا على واتساب وإحنا نبعتهالك على طول، ومعاها السعر والمدة.</div></div>
+      <a class="go" href="${wa('ابعتلي نماذج ' + it.ar)}" target="_blank" rel="noopener">ابعت على واتساب ←</a></div>`;
+  }
+  $('#work-grid').innerHTML = html;
+  $('#work-deliv').innerHTML = it.deliv.map(d => '<span>' + d + '</span>').join('');
+}
+
+function paintPrices() {
+  const rows = PRICES[priceTab];
+  $('#price-list').innerHTML = rows.map(r => {
+    const hi = r.svc && r.svc === data[idx].id ? ' hi' : '';
+    const unit = r.unit ? r.unit : 'ج.م';
+    return `<div class="prow${hi}">
+      <div><div class="n">${r.n}</div><div class="d">${r.d}</div></div>
+      <div class="v"><b>${r.v}</b><span class="u">${unit}</span>${r.old ? '<s>كان ' + r.old + '</s>' : ''}</div>
+    </div>`;
+  }).join('');
+  $$('#price-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === priceTab));
+}
+
+function openSheet() {
+  const it = data[idx];
+  $('#sheet-kicker').textContent = (mode === 'services' ? 'SERVICE ' : 'PACK ') + String(idx + 1).padStart(2, '0') + ' · ' + it.en;
+  $('#sheet-name').textContent = it.ar;
+  $('#sheet-sub').textContent = it.sub;
+  const w = WORK[it.id];
+  $('#sheet-work').innerHTML = (w && w.length)
+    ? w.map(x => `<a class="row" href="${x.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div>${x.t}<span class="d">${x.s}</span></div><b>شوف ↗</b></a>`).join('')
+    : `<div class="wcard"><b>بنحضّر النماذج.</b> ابعتلنا على واتساب وإحنا نبعتهالك على طول، ومعاها السعر والمدة.</div>`;
+  let rows = mode === 'packs'
+    ? [{ n: it.ar, v: it.price.v, unit: 'في الشهر', old: it.price.old, d: it.sub }]
+    : PRICES.single.filter(r => r.svc === it.id);
+  if (!rows.length) rows = [{ n: it.ar, v: it.price.v, unit: '', old: '', d: it.sub }];
+  $('#sheet-price').innerHTML = rows.map(r => `<div class="row">
+      <div>${r.n}${r.d ? '<span class="d">' + r.d + '</span>' : ''}${r.old ? '<span class="d">كان ' + r.old + '</span>' : ''}</div>
+      <b>${r.v}${r.unit ? ' ' + r.unit : ''}</b></div>`).join('');
+  $('#sheet-wa').href = wa('عايز أعرف أكتر عن ' + it.ar + ' من شارك ميديا');
+  $('#sheet').classList.add('on');
+  document.documentElement.style.overflow = 'hidden';
+}
+
+function closeSheet() {
+  $('#sheet').classList.remove('on');
+  document.documentElement.style.overflow = '';
+}
+
+function setMode(m) {
+  if (m === mode) return;
+  mode = m;
+  data = m === 'services' ? SERVICES : PACKS;
+  step = TAU / data.length;
+  document.documentElement.style.setProperty('--n', data.length);
+  $$('.modes button').forEach(b => {
+    const on = b.dataset.mode === m;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+  });
+  priceTab = m === 'services' ? 'single' : 'packs';
+  if (THREE && coverGroup) { buildCovers(); targetRot = ACTIVE; rot = ACTIVE + .5; }
+  onScroll();
+  paintPanel(); paintWork(); paintPrices();
+}
+
+function setIdx(i) {
+  i = clamp(i, 0, data.length - 1);
+  if (i === idx) return;
+  idx = i;
+  if (THREE) targetRot = idx * step - ACTIVE;
+  paintPanel(); paintWork(); paintPrices();
+}
+
+function scrollToIdx(i) {
+  const total = Math.max(1, stageEl.offsetHeight - window.innerHeight);
+  window.scrollTo({ top: stageEl.offsetTop + (i / Math.max(1, data.length - 1)) * total, behavior: 'smooth' });
+}
+
+/* ---------------- scroll ---------------- */
+const stageEl = $('#stage');
+document.documentElement.style.setProperty('--n', data.length);
+
+function onScroll() {
+  const r = stageEl.getBoundingClientRect();
+  const total = Math.max(1, stageEl.offsetHeight - window.innerHeight);
+  const p = clamp(-r.top / total, 0, 1);
+  const pinned = r.top <= 1 && r.bottom >= window.innerHeight;
+  pinnedNow = pinned;
+  renderActive = r.bottom > -200;
+  if (pinned) {
+    const f = p * (data.length - 1);
+    targetRot = f * step - ACTIVE;
+    const ni = clamp(Math.round(f), 0, data.length - 1);
+    if (ni !== idx) { idx = ni; paintPanel(); paintWork(); paintPrices(); }
+    if (!panelOn) { panelOn = true; $('#panel').classList.add('on'); $('#picker-hint').classList.add('on'); }
+    clearTimeout(snapT);
+    snapT = setTimeout(() => { targetRot = idx * step - ACTIVE; }, 160);
+  } else if (panelOn) {
+    panelOn = false; $('#panel').classList.remove('on'); $('#picker-hint').classList.remove('on');
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+
+/* ---------------- wiring ---------------- */
+$$('.modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+$('#p-open').addEventListener('click', openSheet);
+$('#sheet-x').addEventListener('click', closeSheet);
+$('#sheet-bd').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+$('#work-chips').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (b) setIdx(+b.dataset.i);
+});
+$('#price-tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]'); if (!b) return;
+  priceTab = b.dataset.tab; paintPrices();
+});
+
+let down = null;
+$('#gl').addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+$('#gl').addEventListener('pointerup', e => {
+  if (!down || !THREE || !camera) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+  down = null;
+  if (moved > 8) return;
+  const ray = new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+  const hit = ray.intersectObjects(covers, false)[0];
+  if (!hit) return;
+  const i = hit.object.userData.idx;
+  if (!panelOn) scrollToIdx(i); else setIdx(i);
+});
+
+/* ---------------- boot ---------------- */
+async function boot() {
+  try { await document.fonts.load('700 96px Amiri'); await document.fonts.load('700 34px "Montserrat Arabic"'); } catch (e) {}
+  paintPanel(); paintWork(); paintPrices();
+  if (THREE) { try { await init3D(); } catch (err) { console.error('3d failed', err); document.body.classList.add('no3d'); } }
+  else document.body.classList.add('no3d');
+  onScroll();
+  const pre = $('#pre');
+  pre.classList.add('done');
+  document.body.classList.remove('loading');
+  setTimeout(() => pre.remove(), 900);
+}
+window.__sm = () => ({ rot: +rot.toFixed(3), targetRot: +targetRot.toFixed(3), idx, mode, pinned: pinnedNow, vel: +vel.toFixed(3), angles: covers.map(c => { const v = new THREE.Vector3(); c.getWorldPosition(v); return +Math.atan2(v.z, v.x).toFixed(2); }), active: ACTIVE });
+boot();
+</script>
+</body>
+</html>
